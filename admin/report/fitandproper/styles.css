@@ -1,0 +1,142 @@
+#intro
+{
+	text-align: center;
+}
+
+#faisaddcat
+{
+	text-align: center;
+}
+
+#faiscategorylist
+{		
+	border: 1px solid black;
+}
+
+#faiscategorylist th
+{		
+	border-bottom: 1px solid black;
+	background-color: #E1E1DF;
+}
+
+.subcatlist
+{
+	padding-left: 40px;
+}
+
+.editicon
+{
+	margin-left: 10px;
+}
+
+.faiseditform
+{
+	
+	
+}
+
+.mform #id_submitbutton
+{
+	margin-left: 16%;
+	float: left;
+}
+
+.mform .fdescription
+{
+	float: left;
+	margin-left: 16%;
+}
+
+.faiseditformheader
+{
+	margin-left: 16%;
+}
+
+#faiseditreport
+{
+	width: 500px;
+	border: 1px solid black;
+	padding: 10px
+}
+
+.reportlist
+{
+	width: 490px;
+	border: 1px solid black;
+}
+
+.reportlist th
+{
+	border-bottom: 1px solid black;
+	background-color: #E1E1DF;
+	text-align: left;
+}
+
+.faiscategorydisabled
+{
+	color: #999999;
+}
+
+.leftborder
+{
+	border-left: 1px solid black;
+}
+
+.filterset
+{
+	border: 1px solid black;
+}
+
+.filterset legend
+{
+	padding: 5px;
+	font-weight: bold;
+}
+
+.institutionlist
+{
+	text-align: center;
+}
+
+.cpdactivitylist
+{
+	text-align: center;
+}
+
+.qualificationmaintenancelist
+{
+	text-align: center;
+}
+
+.cpdactivitymaintenancelist
+{
+	text-align: center;
+}
+
+.reexamresultsmaintenancelist
+{
+	text-align: center;
+}
+
+.reresultslist {
+	text-align: center;
+        overflow: auto;
+}
+
+.qualificationlist {
+	text-align: center;
+        overflow: auto;
+}
+
+#reexamadd
+{
+	text-align: center;
+	width: 300px;
+	margin: 0 auto;
+}
+
+#frmreexamadd
+{
+	float:left;
+	padding-left: 10px;
+}

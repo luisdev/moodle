@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="admin/report/fitandproper/db" VERSION="20110630" COMMENT="XMLDB file for Moodle admin/report/fitandproper"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
+>
+  <TABLES>
+    <TABLE NAME="user_cpd_activity" COMMENT="user_cpd_activity" NEXT="institution">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="cpd_activity_id"/>
+        <FIELD NAME="cpd_activity_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="completed"/>
+        <FIELD NAME="completed" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="cpd_activity_id" NEXT="institution_id"/>
+        <FIELD NAME="institution_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="completed" NEXT="attendance_file"/>
+        <FIELD NAME="attendance_file" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="institution_id" NEXT="moodle_user_id"/>
+        <FIELD NAME="moodle_user_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="attendance_file" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="moodle_user_id" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="institution" COMMENT="institution table retrofitted from MySQL" PREVIOUS="user_cpd_activity" NEXT="user_qualification">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="code"/>
+        <FIELD NAME="code" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="code" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="name" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="user_qualification" COMMENT="user_qualification table retrofitted from MySQL" PREVIOUS="institution" NEXT="qualification">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="qualification_id"/>
+        <FIELD NAME="qualification_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="institution_id"/>
+        <FIELD NAME="institution_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="qualification_id" NEXT="completed"/>
+        <FIELD NAME="completed" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="institution_id" NEXT="qualification_file"/>
+        <FIELD NAME="qualification_file" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="completed" NEXT="moodle_user_id"/>
+        <FIELD NAME="moodle_user_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="qualification_file" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="moodle_user_id" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="qualification" COMMENT="qualification table retrofitted from MySQL" PREVIOUS="user_qualification" NEXT="cpd_activity">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="qualification_number"/>
+        <FIELD NAME="qualification_number" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="title"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="qualification_number" NEXT="id_number"/>
+        <FIELD NAME="id_number" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="title" NEXT="qualification_level"/>
+        <FIELD NAME="qualification_level" TYPE="int" LENGTH="6" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id_number" NEXT="credits"/>
+        <FIELD NAME="credits" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="qualification_level" NEXT="cat_1"/>
+        <FIELD NAME="cat_1" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="credits" NEXT="cat_2"/>
+        <FIELD NAME="cat_2" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_1" NEXT="cat_3"/>
+        <FIELD NAME="cat_3" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_2" NEXT="cat_4"/>
+        <FIELD NAME="cat_4" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_3" NEXT="cat_5"/>
+        <FIELD NAME="cat_5" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_4" NEXT="cat_6"/>
+        <FIELD NAME="cat_6" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_5" NEXT="cat_7"/>
+        <FIELD NAME="cat_7" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_6" NEXT="cat_8"/>
+        <FIELD NAME="cat_8" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_7" NEXT="cat_9"/>
+        <FIELD NAME="cat_9" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_8" NEXT="cat_10"/>
+        <FIELD NAME="cat_10" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_9" NEXT="cat_11"/>
+        <FIELD NAME="cat_11" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_10" NEXT="cat_12"/>
+        <FIELD NAME="cat_12" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_11" NEXT="cat_13"/>
+        <FIELD NAME="cat_13" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_12" NEXT="cat_14"/>
+        <FIELD NAME="cat_14" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_13" NEXT="cat_15"/>
+        <FIELD NAME="cat_15" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_14" NEXT="cat_16"/>
+        <FIELD NAME="cat_16" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_15" NEXT="cat_17"/>
+        <FIELD NAME="cat_17" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_16" NEXT="cat_18"/>
+        <FIELD NAME="cat_18" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_17" NEXT="cat_19"/>
+        <FIELD NAME="cat_19" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_18" NEXT="cat_20"/>
+        <FIELD NAME="cat_20" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_19" NEXT="cat_ki"/>
+        <FIELD NAME="cat_ki" TYPE="char" LENGTH="2" NOTNULL="false" SEQUENCE="false" PREVIOUS="cat_20" NEXT="fais_category_id"/>
+        <FIELD NAME="fais_category_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="cat_ki" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="fais_category_id" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="cpd_activity" COMMENT="cpd_activity table retrofitted from MySQL" PREVIOUS="qualification" NEXT="cpd_activity_type">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="cpd_activity_type_id"/>
+        <FIELD NAME="cpd_activity_type_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="code"/>
+        <FIELD NAME="code" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" PREVIOUS="cpd_activity_type_id" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="code" NEXT="hours"/>
+        <FIELD NAME="hours" TYPE="text" LENGTH="small" NOTNULL="false" SEQUENCE="false" PREVIOUS="name" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="hours" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="cpd_activity_type" COMMENT="cpd_activity_type table retrofitted from MySQL" PREVIOUS="cpd_activity" NEXT="cpd_activity_fais_sub_cat">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="cpd_activity_fais_sub_cat" COMMENT="cpd_activity_fais_sub_cat table retrofitted from MySQL" PREVIOUS="cpd_activity_type" NEXT="fais_sub_category">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="cpd_activity_id"/>
+        <FIELD NAME="cpd_activity_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="fais_sub_category_id"/>
+        <FIELD NAME="fais_sub_category_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="cpd_activity_id"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="fais_sub_category" COMMENT="fais_sub_category table retrofitted from MySQL" PREVIOUS="cpd_activity_fais_sub_cat" NEXT="fais_category">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id" NEXT="code"/>
+        <FIELD NAME="code" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="name" NEXT="description"/>
+        <FIELD NAME="description" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="code" NEXT="fais_category_id"/>
+        <FIELD NAME="fais_category_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="description" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="fais_category_id" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="fais_category" COMMENT="fais_category table retrofitted from MySQL" PREVIOUS="fais_sub_category" NEXT="re_level_fais_sub_cat">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id" NEXT="code"/>
+        <FIELD NAME="code" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="name" NEXT="description"/>
+        <FIELD NAME="description" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="code" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="description" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="re_level_fais_sub_cat" COMMENT="re_level_fais_sub_cat table retrofitted from MySQL" PREVIOUS="fais_category" NEXT="re_level">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="re_level_id"/>
+        <FIELD NAME="re_level_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="fais_sub_category_id"/>
+        <FIELD NAME="fais_sub_category_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="re_level_id"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="re_level" COMMENT="re_level table retrofitted from MySQL" PREVIOUS="re_level_fais_sub_cat" NEXT="re_exam">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="name" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="re_exam" COMMENT="re_exam table retrofitted from MySQL" PREVIOUS="re_level" NEXT="re_exam_result">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="re_level_id"/>
+        <FIELD NAME="re_level_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="id" NEXT="exam_number"/>
+        <FIELD NAME="exam_number" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="re_level_id" NEXT="name"/>
+        <FIELD NAME="name" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="exam_number" NEXT="pass_mark"/>
+        <FIELD NAME="pass_mark" TYPE="int" LENGTH="5" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="name" NEXT="enabled"/>
+        <FIELD NAME="enabled" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="pass_mark" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="enabled" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="deleted" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+    <TABLE NAME="re_exam_result" COMMENT="re_exam_result table retrofitted from MySQL" PREVIOUS="re_exam">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="11" NOTNULL="true" UNSIGNED="true" SEQUENCE="true" NEXT="surname"/>
+        <FIELD NAME="surname" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="id" NEXT="title"/>
+        <FIELD NAME="title" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="surname" NEXT="initials"/>
+        <FIELD NAME="initials" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="title" NEXT="id_number"/>
+        <FIELD NAME="id_number" TYPE="char" LENGTH="15" NOTNULL="false" SEQUENCE="false" PREVIOUS="initials" NEXT="mobile"/>
+        <FIELD NAME="mobile" TYPE="char" LENGTH="20" NOTNULL="false" SEQUENCE="false" PREVIOUS="id_number" NEXT="status"/>
+        <FIELD NAME="status" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="mobile" NEXT="group_referer"/>
+        <FIELD NAME="group_referer" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="status" NEXT="venue"/>
+        <FIELD NAME="venue" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="group_referer" NEXT="registration_ref"/>
+        <FIELD NAME="registration_ref" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="venue" NEXT="event_id"/>
+        <FIELD NAME="event_id" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="registration_ref" NEXT="exam"/>
+        <FIELD NAME="exam" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="event_id" NEXT="result"/>
+        <FIELD NAME="result" TYPE="text" LENGTH="small" NOTNULL="false" SEQUENCE="false" PREVIOUS="exam" NEXT="re_exam_id"/>
+        <FIELD NAME="re_exam_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="result" NEXT="timecreated"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="re_exam_id" NEXT="timemodified"/>
+        <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="false" UNSIGNED="true" SEQUENCE="false" PREVIOUS="timecreated" NEXT="moodle_user_id"/>
+        <FIELD NAME="moodle_user_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="timemodified" NEXT="re_level_id"/>
+        <FIELD NAME="re_level_id" TYPE="int" LENGTH="11" NOTNULL="false" UNSIGNED="false" SEQUENCE="false" PREVIOUS="moodle_user_id" NEXT="email"/>
+        <FIELD NAME="email" TYPE="char" LENGTH="255" NOTNULL="false" SEQUENCE="false" PREVIOUS="re_level_id" NEXT="deleted"/>
+        <FIELD NAME="deleted" TYPE="int" LENGTH="1" NOTNULL="false" UNSIGNED="false" DEFAULT="0" SEQUENCE="false" PREVIOUS="email"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+      </KEYS>
+    </TABLE>
+  </TABLES>
+</XMLDB>
